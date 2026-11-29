@@ -1,13 +1,9 @@
 #macro test file for Simulation_CsI
 
-/run/initialize
 
 /control/verbose 2
 /run/verbose 2
 
-
-/run/beamOn 100
-
-/run/beamOn 200
+/run/initialize
 
 /run/beamOn 1000
