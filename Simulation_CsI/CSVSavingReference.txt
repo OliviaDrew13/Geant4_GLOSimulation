@@ -1,0 +1,76 @@
+// setting up the data to save to csv
+  // general data - scint
+  analysisManager->CreateNtuple("EventDataScint", "CsI(Tl)_Scint");   //tuple 0 // the first option of the tuple is appended after run number in the CSV name
+  analysisManager->CreateNtupleIColumn("Gamma Energy (MeV)");  // column 1
+  analysisManager->CreateNtupleDColumn("Total Energy Deposited in Scint (MeV)");  // column 2
+  analysisManager->CreateNtupleDColumn("Total Energy Deposited in Scint - Compton (MeV)");  // column 3
+  analysisManager->CreateNtupleDColumn("Total Energy Deposited in Scint - Photoelectric (MeV)");  // column 4
+  analysisManager->CreateNtupleDColumn("Energy Deposited in Scint by Optical Photons (MeV)");  // column 5
+  analysisManager->CreateNtupleIColumn("Number of Produced Scintillation Photons"); //column 6
+  analysisManager->CreateNtupleIColumn("Number of Photons absorped by Scint"); //column 7
+  analysisManager->FinishNtuple();
+  
+  // general data - other
+  analysisManager->CreateNtuple("EventDataOther", "CsI(Tl)_Other");   //tuple 1 // the first option of the tuple is appended after run number in the CSV name
+  analysisManager->CreateNtupleIColumn("Gamma Energy (MeV)");  // column 1
+  analysisManager->CreateNtupleDColumn("Total Energy Deposited in Glass (MeV)");  // column 2
+  analysisManager->CreateNtupleDColumn("Energy Deposited in Glass by Optical Photons (MeV)");  // column 3
+  analysisManager->CreateNtupleDColumn("Total Energy Deposited in ITO (MeV)");  // column 4
+  analysisManager->CreateNtupleDColumn("Energy Deposited in ITO by Optical Photons (MeV)");  // column 5
+  analysisManager->CreateNtupleDColumn("Total Energy Deposited in Si (MeV)");  // column 6
+  analysisManager->CreateNtupleDColumn("Energy Deposited in Si by Optical Photons (MeV)");  // column 7
+  analysisManager->CreateNtupleDColumn("Total Energy Deposited in Al Back (MeV)");  // column 8
+  analysisManager->CreateNtupleIColumn("Number of Produced Scintillation Photons"); //column 9
+  analysisManager->CreateNtupleIColumn("Number of Photons absorped by Glass"); //column 10
+  analysisManager->CreateNtupleIColumn("Number of Photons absorped by ITO"); //column 11
+  analysisManager->CreateNtupleIColumn("Number of Photons absorped by Si"); //column 12
+  analysisManager->FinishNtuple();
+
+analysisManager->FillNtupleIColumn(0,0, eventID); //run number
+  analysisManager->FillNtupleDColumn(0,1, particleEnergy); //gamma energy
+  analysisManager->FillNtupleDColumn(0,2, fEdep); //total energy deposited in scint
+  analysisManager->FillNtupleDColumn(0,3, fEdepComp); //total energy deposited in scint by compton scattering
+  analysisManager->FillNtupleDColumn(0,4, fEdepPhotElec); //total energy deposited in scint by photoelectric effect
+  analysisManager->FillNtupleDColumn(0,5, fScintPhotonEdep);//energy deposted in scint by optical photons <-present but failed
+  analysisManager->FillNtupleIColumn(0,6, fScintillationPhotons);//total number of scintillation photons produced
+  analysisManager->FillNtupleIColumn(0,7, fAbsorpedPhotonsScint);//number of optical photons absorbed by scintillator <-missing
+  analysisManager->AddNtupleRow(0);
+  
+  analysisManager->FillNtupleIColumn(1,0, eventID); //run number
+  analysisManager->FillNtupleDColumn(1,1, particleEnergy); //gamma energy
+  analysisManager->FillNtupleDColumn(1,6, fEdepGlassTot);//total energy deposited in glass
+  analysisManager->FillNtupleDColumn(1,7, fGlassPhotonEdep);//energy deposited in glass by optical photons
+  analysisManager->FillNtupleDColumn(1,8, fEdepITOTot);//total energy deposited in ITO
+  analysisManager->FillNtupleDColumn(1,9, fITOPhotonEdep);//energy deposited in ITO by optical photons
+  analysisManager->FillNtupleDColumn(1,10, fEdepSiTot);//total energy deposited in Si
+  analysisManager->FillNtupleDColumn(1,11, fSiPhotonEdep);//energy deposited in Si by optical photons <-present but failed
+  analysisManager->FillNtupleDColumn(1,12, fEdepAlBackTot);//total energy deposited in Al <-present but failed?
+  analysisManager->FillNtupleIColumn(1,13, fScintillationPhotons);//total number of scintillation photons produced <-missing
+  analysisManager->FillNtupleIColumn(1,15, fAbsorpedPhotonsGlass);//number of optical photons absorbed by glass <-present but failed?
+  analysisManager->FillNtupleIColumn(1,16, fAbsorpedPhotonsITO);//number of optical photons absorbed by ITO <- present but failed?
+  analysisManager->FillNtupleIColumn(1,17, fAbsorpedPhotons);//number of optical photons absorbed by Si <-present but failed
+  analysisManager->AddNtupleRow(1);
+
+
+analysisManager->FillNtupleIColumn(0,0, eventID); //run number
+  analysisManager->FillNtupleDColumn(0,1, particleEnergy); //gamma energy
+  analysisManager->FillNtupleDColumn(0,2, fEdep); //total energy deposited in scint
+  analysisManager->FillNtupleDColumn(0,3, fEdepComp); //total energy deposited in scint by compton scattering
+  analysisManager->FillNtupleDColumn(0,4, fEdepPhotElec); //total energy deposited in scint by photoelectric effect
+  analysisManager->FillNtupleDColumn(0,5, fScintPhotonEdep);//energy deposted in scint by optical photons
+  analysisManager->FillNtupleDColumn(0,6, fEdepGlassTot);//total energy deposited in glass
+  analysisManager->FillNtupleDColumn(0,7, fGlassPhotonEdep);//energy deposited in glass by optical photons
+  analysisManager->FillNtupleDColumn(0,8, fEdepITOTot);//total energy deposited in ITO
+  analysisManager->FillNtupleDColumn(0,9, fITOPhotonEdep);//energy deposited in ITO by optical photons
+  analysisManager->FillNtupleDColumn(0,10, fEdepSiTot);//total energy deposited in Si
+  analysisManager->FillNtupleDColumn(0,11, fSiPhotonEdep);//energy deposited in Si by optical photons
+  analysisManager->FillNtupleDColumn(0,12, fEdepAlBackTot);//total energy deposited in Al
+  analysisManager->FillNtupleIColumn(0,13, fScintillationPhotons);//total number of scintillation photons produced
+  analysisManager->FillNtupleIColumn(0,14, fAbsorpedPhotonsScint);//number of optical photons absorbed by scintillator
+  analysisManager->FillNtupleIColumn(0,15, fAbsorpedPhotonsGlass);//number of optical photons absorbed by glass
+  analysisManager->FillNtupleIColumn(0,16, fAbsorpedPhotonsITO);//number of optical photons absorbed by ITO
+  analysisManager->FillNtupleIColumn(0,17, fAbsorpedPhotons);//number of optical photons absorbed by Si
+  analysisManager->AddNtupleRow(0);
+
+
+

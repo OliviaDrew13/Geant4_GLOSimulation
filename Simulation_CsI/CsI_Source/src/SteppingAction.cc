@@ -80,13 +80,14 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   G4Track* track= step->GetTrack();
   const G4ParticleDefinition* particle = track->GetDefinition();
 
-//checking for interactions with ONLY optical photons within the Si
+//checking for interactions with ONLY optical photons within the Scint
   if (particle->GetParticleName() == "opticalphoton") {
     G4String processName = step->GetPostStepPoint()->GetProcessDefinedStep()->GetProcessName();
     //checking for absorbed optical photons
     if (processName == "OpAbsorption") {
 		//getting their KE
       G4double photonEnergy=track->GetKineticEnergy();
+     
 
       G4int eventID = G4EventManager::GetEventManager()->GetConstCurrentEvent()->GetEventID();
 		//filling in the second csv with every photon and their respective energy
@@ -96,10 +97,12 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
       analysisManager->FillNtupleIColumn(1,1, track->GetTrackID());
       analysisManager->FillNtupleDColumn(1,2, photonEnergy);
       analysisManager->AddNtupleRow(1);
+      
       //incrementing the absorbed photon counter
       fEventAction->AddAbsorpedPhotonScint();
       //adding the photon energy to the total photon energy deposition
       fEventAction->AddScintPhotonEdep(photonEnergy);
+    
     }
   }
 
@@ -130,7 +133,7 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
       analysisManager->FillNtupleIColumn(2,0, eventID);
       analysisManager->FillNtupleIColumn(2,1, track->GetTrackID());
       analysisManager->FillNtupleDColumn(2,2, photonEnergy);
-      analysisManager->AddNtupleRow(1);
+      analysisManager->AddNtupleRow(2);
       //incrementing the absorbed photon counter
       fEventAction->AddAbsorpedPhotonGlass();
       //adding the photon energy to the total photon energy deposition
@@ -166,7 +169,7 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
       analysisManager->FillNtupleIColumn(3,0, eventID);
       analysisManager->FillNtupleIColumn(3,1, track->GetTrackID());
       analysisManager->FillNtupleDColumn(3,2, photonEnergy);
-      analysisManager->AddNtupleRow(1);
+      analysisManager->AddNtupleRow(3);
       //incrementing the absorbed photon counter
       fEventAction->AddAbsorpedPhotonITO();
       //adding the photon energy to the total photon energy deposition
@@ -206,7 +209,7 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
       analysisManager->FillNtupleIColumn(4,0, eventID);
       analysisManager->FillNtupleIColumn(4,1, track->GetTrackID());
       analysisManager->FillNtupleDColumn(4,2, photonEnergy);
-      analysisManager->AddNtupleRow(1);
+      analysisManager->AddNtupleRow(4);
       //incrementing the absorbed photon counter
       fEventAction->AddAbsorpedPhoton();
       //adding the photon energy to the total photon energy deposition

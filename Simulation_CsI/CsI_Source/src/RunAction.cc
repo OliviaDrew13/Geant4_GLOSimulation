@@ -68,9 +68,37 @@ void RunAction::BeginOfRunAction(const G4Run* run)
   analysisManager->OpenFile("/home/samuel/Documents/Dissertation/Geant4_GLOSimulation/Simulation_CsI/CsI_Data_" + runnumber);
 
 // setting up the data to save to csv
-  // general data
+  //~ // general data - scint
+  //~ analysisManager->CreateNtuple("EventDataScint", "CsI(Tl)_Scint");   //tuple 0 // the first option of the tuple is appended after run number in the CSV name
+  //~ analysisManager->CreateNtupleIColumn("Run");  // column 0
+  //~ analysisManager->CreateNtupleIColumn("Gamma Energy (MeV)");  // column 1
+  //~ analysisManager->CreateNtupleDColumn("Total Energy Deposited in Scint (MeV)");  // column 2
+  //~ analysisManager->CreateNtupleDColumn("Total Energy Deposited in Scint - Compton (MeV)");  // column 3
+  //~ analysisManager->CreateNtupleDColumn("Total Energy Deposited in Scint - Photoelectric (MeV)");  // column 4
+  //~ analysisManager->CreateNtupleDColumn("Energy Deposited in Scint by Optical Photons (MeV)");  // column 5
+  //~ analysisManager->CreateNtupleIColumn("Number of Produced Scintillation Photons"); //column 6
+  //~ analysisManager->CreateNtupleIColumn("Number of Photons absorped by Scint"); //column 7
+  //~ analysisManager->FinishNtuple();
+  
+  //~ // general data - other
+  //~ analysisManager->CreateNtuple("EventDataOther", "CsI(Tl)_Other");   //tuple 1 // the first option of the tuple is appended after run number in the CSV name
+  //~ analysisManager->CreateNtupleIColumn("Run");  // column 0
+  //~ analysisManager->CreateNtupleIColumn("Gamma Energy (MeV)");  // column 1
+  //~ analysisManager->CreateNtupleDColumn("Total Energy Deposited in Glass (MeV)");  // column 2
+  //~ analysisManager->CreateNtupleDColumn("Energy Deposited in Glass by Optical Photons (MeV)");  // column 3
+  //~ analysisManager->CreateNtupleDColumn("Total Energy Deposited in ITO (MeV)");  // column 4
+  //~ analysisManager->CreateNtupleDColumn("Energy Deposited in ITO by Optical Photons (MeV)");  // column 5
+  //~ analysisManager->CreateNtupleDColumn("Total Energy Deposited in Si (MeV)");  // column 6
+  //~ analysisManager->CreateNtupleDColumn("Energy Deposited in Si by Optical Photons (MeV)");  // column 7
+  //~ analysisManager->CreateNtupleDColumn("Total Energy Deposited in Al Back (MeV)");  // column 8
+  //~ analysisManager->CreateNtupleIColumn("Number of Photons absorped by Glass"); //column 9
+  //~ analysisManager->CreateNtupleIColumn("Number of Photons absorped by ITO"); //column 10
+  //~ analysisManager->CreateNtupleIColumn("Number of Photons absorped by Si"); //column 11
+  //~ analysisManager->FinishNtuple();
+  
   analysisManager->CreateNtuple("EventData", "CsI(Tl)");   //tuple 0 // the first option of the tuple is appended after run number in the CSV name
-  analysisManager->CreateNtupleIColumn("Gamma Energy (MeV)");  // column 1
+  analysisManager->CreateNtupleIColumn("Run");  // column 0
+  analysisManager->CreateNtupleDColumn("Gamma Energy (MeV)");  // column 1
   analysisManager->CreateNtupleDColumn("Total Energy Deposited in Scint (MeV)");  // column 2
   analysisManager->CreateNtupleDColumn("Total Energy Deposited in Scint - Compton (MeV)");  // column 3
   analysisManager->CreateNtupleDColumn("Total Energy Deposited in Scint - Photoelectric (MeV)");  // column 4
@@ -88,10 +116,10 @@ void RunAction::BeginOfRunAction(const G4Run* run)
   analysisManager->CreateNtupleIColumn("Number of Photons absorped by ITO"); //column 16
   analysisManager->CreateNtupleIColumn("Number of Photons absorped by Si"); //column 17
   analysisManager->FinishNtuple();
-
+  
   // photon absorbtion data
   //Scintillator
-  analysisManager->CreateNtuple("PhotonTracks_Scint", "Scint");   //tuple 1
+  analysisManager->CreateNtuple("PhotonTracks_Scint", "Scint");   //tuple 2
   analysisManager->CreateNtupleIColumn("Event");  // column 0
   analysisManager->CreateNtupleIColumn("Photon Track num");  // column 1
   analysisManager->CreateNtupleDColumn("Energy Deposited by a Single Optical Photon (MeV)");  // column 2
@@ -99,7 +127,7 @@ void RunAction::BeginOfRunAction(const G4Run* run)
   
   // photon absorbtion data
   //Glass
-  analysisManager->CreateNtuple("PhotonTracks_Glass", "Glass");   //tuple 2
+  analysisManager->CreateNtuple("PhotonTracks_Glass", "Glass");   //tuple 3
   analysisManager->CreateNtupleIColumn("Event");  // column 0
   analysisManager->CreateNtupleIColumn("Photon Track num");  // column 1
   analysisManager->CreateNtupleDColumn("Energy Deposited by a Single Optical Photon (MeV)");  // column 2
@@ -107,7 +135,7 @@ void RunAction::BeginOfRunAction(const G4Run* run)
   
   // photon absorbtion data
   //ITO
-  analysisManager->CreateNtuple("PhotonTracks_ITO", "ITO");   //tuple 3
+  analysisManager->CreateNtuple("PhotonTracks_ITO", "ITO");   //tuple 4
   analysisManager->CreateNtupleIColumn("Event");  // column 0
   analysisManager->CreateNtupleIColumn("Photon Track num");  // column 1
   analysisManager->CreateNtupleDColumn("Energy Deposited by a Single Optical Photon (MeV)");  // column 2
@@ -115,7 +143,7 @@ void RunAction::BeginOfRunAction(const G4Run* run)
   
   // photon absorbtion data
   //silicon
-  analysisManager->CreateNtuple("PhotonTracks_Si", "Si");   //tuple 4
+  analysisManager->CreateNtuple("PhotonTracks_Si", "Si");   //tuple 5
   analysisManager->CreateNtupleIColumn("Event");  // column 0
   analysisManager->CreateNtupleIColumn("Photon Track num");  // column 1
   analysisManager->CreateNtupleDColumn("Energy Deposited by a Single Optical Photon (MeV)");  // column 2
